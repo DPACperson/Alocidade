@@ -1,0 +1,58 @@
+{
+  "expo": {
+    "name": "Alô Cidade",
+    "slug": "alo-cidade",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6B4EFF"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.alocidade.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Precisamos da sua localização para registrar e mostrar problemas próximos a você.",
+        "NSLocationAlwaysUsageDescription": "Precisamos da sua localização para registrar e mostrar problemas próximos a você.",
+        "NSCameraUsageDescription": "Precisamos da câmera para você fotografar problemas urbanos.",
+        "NSPhotoLibraryUsageDescription": "Precisamos acessar suas fotos para anexar imagens ao reporte."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6B4EFF"
+      },
+      "package": "com.alocidade.app",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Precisamos da sua localização para registrar e mostrar problemas próximos."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Precisamos acessar suas fotos para anexar ao reporte.",
+          "cameraPermission": "Precisamos da câmera para fotografar problemas urbanos."
+        }
+      ]
+    ]
+  }
+}
