@@ -847,3 +847,93 @@ html[data-a11y-focus="on"] :focus-visible {
 .a11y-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .2s; }
 .a11y-switch.on { background: var(--primary); }
 .a11y-switch.on::after { left: 22px; }
+
+/* ============================================================
+   ANIMAÇÕES — entradas, toques e micro-interações.
+   Tudo é desligado pelo modo "reduzir movimento" (acessibilidade)
+   e pela preferência do sistema (prefers-reduced-motion).
+   ============================================================ */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { from { opacity: 0; transform: scale(.82); } to { opacity: 1; transform: scale(1); } }
+@keyframes growX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes softPulse { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes drawerIn { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes fsIn { from { opacity: 0; transform: translateX(36px); } to { opacity: 1; transform: none; } }
+@keyframes toastInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(14px); }
+  8%, 85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(8px); }
+}
+
+/* --- Entrada das telas: cada bloco surge em cascata --- */
+.screen > * { animation: fadeUp .35s ease both; }
+.screen > *:nth-child(2) { animation-delay: .05s; }
+.screen > *:nth-child(3) { animation-delay: .10s; }
+.screen > *:nth-child(4) { animation-delay: .15s; }
+.screen > *:nth-child(5) { animation-delay: .20s; }
+.screen > *:nth-child(6) { animation-delay: .25s; }
+.screen > *:nth-child(n+7) { animation-delay: .30s; }
+
+/* "Carregando…" sozinho na tela pulsa suavemente */
+.screen > .empty:only-child { animation: softPulse 1.3s ease infinite; }
+
+/* --- Menu lateral: desliza e os itens entram em cascata --- */
+.drawer.open { animation: drawerIn .25s ease; }
+.overlay.open { animation: fadeIn .25s ease; }
+.drawer.open .nav-item, .drawer.open .nav-section { animation: fadeUp .3s ease both; }
+.drawer.open .nav-section:nth-of-type(1), .drawer.open .nav-item:nth-of-type(-n+3) { animation-delay: .03s; }
+.drawer.open .nav-section:nth-of-type(2) { animation-delay: .08s; }
+.drawer.open .nav-item:nth-of-type(n+4):nth-of-type(-n+6) { animation-delay: .08s; }
+.drawer.open .nav-section:nth-of-type(3) { animation-delay: .13s; }
+.drawer.open .nav-item:nth-of-type(n+7):nth-of-type(-n+11) { animation-delay: .13s; }
+.drawer.open .nav-section:nth-of-type(n+4) { animation-delay: .18s; }
+.drawer.open .nav-item:nth-of-type(n+12) { animation-delay: .18s; }
+
+/* --- Modais e telas cheias --- */
+.sheet-overlay { animation: fadeIn .2s ease; }
+.sheet { animation: slideUp .25s cubic-bezier(.3, .9, .35, 1); }
+.fullscreen { animation: fsIn .25s ease; }
+
+/* --- Toast: sobe, espera e some (remoção em 2.4s, igual ao JS) --- */
+.toast { animation: toastInOut 2.4s ease both; }
+
+/* --- Toque/hover: botões e cartões respondem ao dedo --- */
+.btn { transition: filter .2s, background .2s, transform .12s ease; }
+.btn:active { transform: scale(.96); }
+.icon-btn:active { transform: scale(.88); }
+.icon-btn { transition: background .2s, transform .12s ease; }
+.card, .group-card, .bairro-card, .rank-item, .post, .ticket, .member-row, .user-row, .safe-card {
+  transition: border-color .2s, transform .15s ease, box-shadow .2s ease;
+}
+.card:hover, .group-card:hover, .bairro-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, .25); }
+.card:active, .group-card:active, .bairro-card:active, .rank-item:active { transform: scale(.985); }
+.cta-banner { transition: transform .15s ease, filter .2s; }
+.cta-banner:active { transform: scale(.985); }
+
+/* --- Gráficos: barras crescem da esquerda para a direita --- */
+.bar-fill, .vote-bar .vb-fill { transform-origin: left; animation: growX .7s cubic-bezier(.25, .8, .3, 1) both; }
+.bar-row:nth-child(odd) .bar-fill { animation-delay: .08s; }
+
+/* --- Detalhes que dão vida --- */
+.bell-badge { animation: popIn .25s ease; }
+.metric .num { animation: popIn .35s ease both; }
+.badge, .papel, .pct { animation: fadeIn .4s ease; }
+.dd-menu:not(.hidden) { animation: popIn .15s ease; transform-origin: top left; }
+.like-btn.liked, .wstep.done { animation: popIn .25s ease; }
+.tab { transition: background .2s, color .2s; }
+.comments:not(.hidden) { animation: fadeUp .25s ease; }
+.tl-item { animation: fadeUp .3s ease both; }
+.tl-item:nth-child(2) { animation-delay: .06s; }
+.tl-item:nth-child(3) { animation-delay: .12s; }
+.tl-item:nth-child(n+4) { animation-delay: .18s; }
+
+/* Preferência do sistema: desliga tudo também */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

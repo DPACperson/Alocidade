@@ -9,13 +9,14 @@ const config: CapacitorConfig = {
   appId: "br.gov.alocidade",
   appName: "Alô Cidade",
   webDir: "public",
-  // Permite chamadas http em dev (servidor Node no PC, sem HTTPS).
-  // Em produção, hospede o backend em https e remova allowNavigation.
+  // Permite chamadas http em dev (servidor Node no PC, sem HTTPS) e o
+  // domínio do Render em produção. O endereço usado pelo app é definido
+  // em public/index.html (variável ALO_SERVER).
   server: {
     androidScheme: "http",
     cleartext: true,
-    // Em desenvolvimento, o emulador acessa o PC por 10.0.2.2.
-    allowNavigation: ["10.0.2.2", "localhost", "192.168.*"],
+    // Dev: o emulador acessa o PC por 10.0.2.2. Produção: *.onrender.com.
+    allowNavigation: ["10.0.2.2", "localhost", "192.168.*", "*.onrender.com"],
   },
   plugins: {
     LocalNotifications: {

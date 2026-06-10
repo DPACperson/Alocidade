@@ -16,13 +16,19 @@
     <div id="app"></div>
   </div>
   <script>
-    // No app Android nativo (Capacitor) o front é servido localmente, então as
-    // chamadas /api precisam apontar para o servidor Node. No navegador comum
-    // isto NÃO roda (usa caminho relativo). Ajuste o IP conforme o seu cenário:
-    //   • Emulador do Android Studio → http://10.0.2.2:3000
-    //   • Celular físico (mesma Wi-Fi) → http://SEU_IP_LOCAL:3000
+    // ================= ENDEREÇO DO SERVIDOR (app Android) =================
+    // No app Android nativo (Capacitor) o front é servido de dentro do APK,
+    // então as chamadas /api precisam apontar para o servidor Node.
+    // No navegador comum isto NÃO roda (a página usa o próprio endereço).
+    //
+    // ⬇️ EDITE A LINHA ABAIXO antes de gerar o APK, conforme o seu cenário:
+    //   • Servidor hospedado no Render → "https://alo-cidade.onrender.com"
+    //   • Emulador do Android Studio (servidor no PC) → "http://10.0.2.2:3000"
+    //   • Celular físico na mesma Wi-Fi → "http://SEU_IP_LOCAL:3000"
+    var ALO_SERVER = "http://10.0.2.2:3000";
+    // ======================================================================
     if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) {
-      window.ALO_API_BASE = localStorage.getItem("alo_api_base") || "http://10.0.2.2:3000";
+      window.ALO_API_BASE = localStorage.getItem("alo_api_base") || ALO_SERVER;
     }
   </script>
   <script src="/app.js"></script>

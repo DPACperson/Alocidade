@@ -159,19 +159,65 @@ Wi-Fi por `http://IP-DO-PC:3000` (descubra o IP com `ipconfig`). Libere a porta
 
 ---
 
-## Rodar no Android Studio
+## 📱 Rodar no Android Studio (passo a passo)
 
-```bash
-npm start              # deixe o backend rodando no PC
-npm run android:add    # 1ª vez: cria a pasta android/
-npm run android:open   # build + sync + abre o Android Studio  →  Run ▶
+O mesmo código vira um **app Android nativo** via Capacitor. O app é o
+"front" — ele precisa saber **onde está o servidor**, e há dois cenários:
+
+### Onde o app busca o servidor
+
+Abra [`public/index.html`](public/index.html) e edite **uma linha**:
+
+```js
+var ALO_SERVER = "http://10.0.2.2:3000";   // ⬅️ EDITE AQUI
 ```
 
-- No **emulador**, o app aponta a API para `http://10.0.2.2:3000` (já configurado em
-  `public/index.html`). Em **celular físico**, use o IP do PC na mesma Wi-Fi —
-  ou o endereço do Render, se já estiver hospedado.
-- **Gerar APK:** no Android Studio → menu **Build → Build APK(s)**. O `.apk` sai em
-  `android/app/build/outputs/apk/`.
+| Cenário                                  | Valor de `ALO_SERVER`                   |
+|------------------------------------------|-----------------------------------------|
+| Servidor hospedado no **Render**         | `https://alo-cidade.onrender.com`       |
+| **Emulador** do Android Studio (PC local)| `http://10.0.2.2:3000`                  |
+| **Celular físico** na mesma Wi-Fi do PC  | `http://IP-DO-PC:3000` (veja `ipconfig`)|
+
+> No navegador comum essa variável é ignorada — o site usa o próprio endereço.
+
+### Modo A — App Android + servidor no Render (recomendado para distribuir)
+
+1. Hospede o app no Render (seção acima) e copie a URL (`https://....onrender.com`).
+2. Coloque essa URL no `ALO_SERVER` do `public/index.html`.
+3. Gere e abra o projeto Android:
+   ```bash
+   npm run android:add    # 1ª vez: cria a pasta android/
+   npm run android:open   # build + sync + abre o Android Studio
+   ```
+4. No Android Studio: **Run ▶** (emulador ou celular plugado).
+5. **Gerar o APK:** menu **Build → Build APK(s)** — o `.apk` sai em
+   `android/app/build/outputs/apk/`. Esse APK funciona em **qualquer lugar
+   com internet**, porque fala com o servidor do Render.
+
+### Modo B — App Android + servidor local (desenvolvimento)
+
+1. No PC, suba o banco e o servidor:
+   ```bash
+   npm run db:dev   # terminal 1 (PostgreSQL local)
+   npm start        # terminal 2 (servidor na porta 3000)
+   ```
+2. Confira o `ALO_SERVER` (emulador: `http://10.0.2.2:3000`; celular físico:
+   IP do PC).
+3. `npm run android:open` → **Run ▶**. O app no emulador/celular conversa com
+   o servidor rodando no seu PC.
+
+> Sempre que mudar algo no código ou no `ALO_SERVER`, rode
+> `npm run android:sync` (ou `android:open`) para reempacotar o APK.
+
+### Resumo: Render × Android Studio
+
+| —                | 🌐 Render                         | 🤖 Android Studio                       |
+|------------------|-----------------------------------|-----------------------------------------|
+| O que é          | Servidor + site hospedados        | App nativo (APK) no celular             |
+| Banco de dados   | PostgreSQL do próprio Render      | O do servidor que o app aponta          |
+| Para quem        | Qualquer pessoa pelo navegador    | Quem instala o APK                      |
+| Dependência      | `git push` → deploy automático    | `ALO_SERVER` apontando para um servidor |
+| Combinação ideal | Hospede no Render…                | …e gere o APK apontando para ele        |
 
 ---
 
