@@ -1,0 +1,9 @@
+node_modules/
+public/app.js
+public/app.js.map
+*.db
+*.db-wal
+*.db-shm
+.env
+android/
+dist/
