@@ -7,3 +7,4 @@ public/app.js.map
 .env
 android/
 dist/
+.pgdata/

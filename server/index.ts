@@ -34,8 +34,16 @@ import { messagesRouter } from "./routes/messages.routes.js";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 // 1) Cria as tabelas (se não existirem) e popula com dados de exemplo na 1ª vez.
-initSchema();
-seedIfEmpty();
+//    O banco agora é PostgreSQL — configure DATABASE_URL (veja o README).
+try {
+  await initSchema();
+  await seedIfEmpty();
+} catch (e: any) {
+  console.error("\n❌ Não foi possível conectar ao PostgreSQL.");
+  console.error(`   ${e?.message}`);
+  console.error("   Verifique a variável DATABASE_URL (veja o README, seção 'Banco de dados').\n");
+  process.exit(1);
+}
 
 // 2) Configuração base do servidor.
 const app = express();

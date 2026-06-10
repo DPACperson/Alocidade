@@ -1,0 +1,28 @@
+# ============================================================
+#  Blueprint do Render — sobe o app + banco PostgreSQL juntos.
+#  No painel do Render: New → Blueprint → aponte para este repositório.
+#  Docs: https://render.com/docs/blueprint-spec
+# ============================================================
+services:
+  - type: web
+    name: alo-cidade
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npx tsx server/index.ts
+    healthCheckPath: /api/config
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true          # gera um segredo forte automaticamente
+      - key: DATABASE_URL
+        fromDatabase:
+          name: alocidade-db
+          property: connectionString # URL interna do banco abaixo
+      # - key: GOOGLE_MAPS_KEY      # descomente e preencha se tiver chave própria
+      #   value: SUA_CHAVE_AQUI
+
+databases:
+  - name: alocidade-db
+    plan: free
+    databaseName: alocidade
+    user: alocidade

@@ -1,7 +1,7 @@
 // ============================================================
 //  Funções auxiliares usadas por várias rotas
 // ============================================================
-import { db } from "../db.js";
+import { get } from "../db.js";
 import { signToken } from "../auth.js";
 
 // Monta o objeto de usuário que pode ir para o cliente (sem a senha!).
@@ -20,16 +20,16 @@ export function tokenFor(u: any) {
 }
 
 // Acrescenta a um problema a contagem de confirmações e se o usuário atual confirmou.
-export function problemWithMeta(row: any, viewerId?: number) {
-  const confirms = db.prepare("SELECT COUNT(*) AS n FROM problem_confirmations WHERE problema_id = ?").get(row.id) as { n: number };
+export async function problemWithMeta(row: any, viewerId?: number) {
+  const confirms = (await get("SELECT COUNT(*) AS n FROM problem_confirmations WHERE problema_id = ?", row.id)) as { n: number };
   let confirmed = false;
   if (viewerId) {
-    confirmed = !!db.prepare("SELECT 1 FROM problem_confirmations WHERE problema_id = ? AND usuario_id = ?").get(row.id, viewerId);
+    confirmed = !!(await get("SELECT 1 FROM problem_confirmations WHERE problema_id = ? AND usuario_id = ?", row.id, viewerId));
   }
   return { ...row, contagem_confirmacoes: confirms.n, confirmado_por_mim: confirmed };
 }
 
-// Data/hora atual em UTC no formato "YYYY-MM-DD HH:MM:SS" (igual ao datetime('now') do SQLite).
+// Data/hora atual em UTC no formato "YYYY-MM-DD HH:MM:SS" (igual ao now_utc() do banco).
 export function nowStr() { return new Date().toISOString().slice(0, 19).replace("T", " "); }
 
 // Quantos dias se passaram desde uma data gravada (em UTC). Retorna null se inválida.

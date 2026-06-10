@@ -1,7 +1,7 @@
 {
   "name": "alo-cidade",
   "version": "1.0.0",
-  "description": "Alô Cidade - Plataforma mobile-first de engajamento cívico (TypeScript + Express + SQLite)",
+  "description": "Alô Cidade - Plataforma mobile-first de engajamento cívico (TypeScript + Express + PostgreSQL)",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "build": "esbuild client/app.ts --bundle --minify --outfile=public/app.js --format=iife",
     "dev": "concurrently -k -n CLIENT,SERVER -c blue,green \"esbuild client/app.ts --bundle --outfile=public/app.js --format=iife --sourcemap --watch\" \"tsx watch server/index.ts\"",
     "start": "npm run build:client && tsx server/index.ts",
+    "db:dev": "tsx scripts/dev-postgres.ts",
     "typecheck": "tsc --noEmit",
     "android:add": "npm run build && npx cap add android",
     "android:sync": "npm run build && npx cap sync android",
@@ -23,7 +24,8 @@
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "express": "^4.21.2",
-    "jsonwebtoken": "^9.0.2"
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.21.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",
@@ -32,7 +34,9 @@
     "@types/express": "^4.17.21",
     "@types/jsonwebtoken": "^9.0.7",
     "@types/node": "^22.10.5",
+    "@types/pg": "^8.20.0",
     "concurrently": "^9.1.2",
+    "embedded-postgres": "^18.4.0-beta.17",
     "esbuild": "^0.24.2",
     "tsx": "^4.19.2",
     "typescript": "^5.7.3"

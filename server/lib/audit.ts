@@ -1,9 +1,10 @@
 // ============================================================
 //  Auditoria — registra ações sensíveis na tabela audit_logs.
 //  Uma linha = uma ação (login, logout, criação, edição, exclusão,
-//  troca de cargo, acesso negado…). Nunca derruba a resposta.
+//  troca de cargo, acesso negado…). Nunca derruba a resposta:
+//  o INSERT roda em segundo plano ("fire and forget").
 // ============================================================
-import { db } from "../db.js";
+import { run } from "../db.js";
 import type { AuthRequest } from "../auth.js";
 
 export type AuditAction =
@@ -25,20 +26,15 @@ export function logAudit(
   entidadeId?: number | bigint | string | null,
   detalhes?: string | null,
 ) {
-  try {
-    db.prepare(
-      `INSERT INTO audit_logs (usuario_id, usuario_nome, acao, entidade, entidade_id, detalhes, ip)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-    ).run(
-      req?.user?.id ?? null,
-      req?.user?.username ?? null,
-      acao,
-      entidade,
-      entidadeId != null ? String(entidadeId) : null,
-      detalhes ?? null,
-      req ? clientIp(req) : null,
-    );
-  } catch {
-    /* auditoria nunca pode quebrar a aplicação */
-  }
+  run(
+    `INSERT INTO audit_logs (usuario_id, usuario_nome, acao, entidade, entidade_id, detalhes, ip)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    req?.user?.id ?? null,
+    req?.user?.username ?? null,
+    acao,
+    entidade,
+    entidadeId != null ? String(entidadeId) : null,
+    detalhes ?? null,
+    req ? clientIp(req) : null,
+  ).catch(() => { /* auditoria nunca pode quebrar a aplicação */ });
 }
