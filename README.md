@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Alô Cidade
 
 Plataforma **mobile-first** de engajamento cívico para Volta Redonda (RJ): cidadãos
@@ -280,3 +281,7 @@ docs/                    documentação complementar
 | `npm run build`        | Compila o front minificado (produção)             |
 | `npm run typecheck`    | Verifica os tipos sem executar                    |
 | `npm run android:open` | Build + sync + abre o Android Studio              |
+=======
+# Alocidade
+UnifoaProject
+>>>>>>> 05305c10cbce6fd4a17d912610b17dc7da7775bd
